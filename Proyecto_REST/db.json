@@ -1,0 +1,36 @@
+{
+  "incidents": [
+    {
+      "id": "1",
+      "title": "Fuerza bruta SSH en servidor Linux",
+      "severity": "CRITICAL",
+      "sourceIp": "185.220.101.42",
+      "affectedAsset": "prod-auth-01",
+      "resolved": false
+    },
+    {
+      "id": "2",
+      "title": "Tráfico DNS sospechoso hacia dominio externo",
+      "severity": "HIGH",
+      "sourceIp": "10.0.4.118",
+      "affectedAsset": "workstation-09",
+      "resolved": false
+    },
+    {
+      "id": "3",
+      "title": "Certificado SSL próximo a caducar",
+      "severity": "LOW",
+      "sourceIp": "10.0.1.5",
+      "affectedAsset": "api-gateway",
+      "resolved": true
+    },
+    {
+      "id": "4",
+      "title": "Intento de acceso a panel de administración",
+      "severity": "MEDIUM",
+      "sourceIp": "192.168.1.54",
+      "affectedAsset": "intranet-web",
+      "resolved": false
+    }
+  ]
+}

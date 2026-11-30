@@ -1,0 +1,166 @@
+<div class="soc-container">
+  <header class="soc-header">
+    <div>
+      <h1>CyberSafe SOC</h1>
+      <p class="subtitle">Consola Básica de Alertas e Incidentes de Seguridad</p>
+    </div>
+    <button class="btn btn-outline" (click)="loadIncidents()">↻ Actualizar Feed</button>
+  </header>
+
+  <!-- Banner de Alerta de Error (catchError) -->
+  <div *ngIf="errorMessage" class="error-banner" role="alert">
+    <div>
+      <strong>⚠ Error de Conexión / API:</strong> {{ errorMessage }}
+    </div>
+    <button class="btn-close" (click)="errorMessage = null">✕</button>
+  </div>
+
+  <main class="soc-grid">
+    <!-- ZONA 1: Tabla de Incidentes -->
+    <section class="card table-section">
+      <div class="card-header">
+        <h2>Alertas Activas e Históricas ({{ incidents.length }})</h2>
+      </div>
+
+      <div *ngIf="loading" class="info-msg">Cargando telemetría de incidentes...</div>
+
+      <div class="table-responsive" *ngIf="!loading">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Incidente</th>
+              <th>Severidad</th>
+              <th>IP Origen</th>
+              <th>Activo Afectado</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let incident of incidents"
+              [ngClass]="{
+                'row-critical': incident.severity === 'CRITICAL' && !incident.resolved,
+                'row-resolved': incident.resolved
+              }"
+            >
+              <td><code>#{{ incident.id }}</code></td>
+              <td class="title-cell">{{ incident.title }}</td>
+              <td>
+                <span class="badge" [ngClass]="'badge-' + incident.severity.toLowerCase()">
+                  {{ incident.severity }}
+                </span>
+              </td>
+              <td><code>{{ incident.sourceIp }}</code></td>
+              <td>{{ incident.affectedAsset }}</td>
+              <td>
+                <span class="status-pill" [ngClass]="incident.resolved ? 'status-ok' : 'status-open'">
+                  {{ incident.resolved ? 'Resuelto' : 'Abierto' }}
+                </span>
+              </td>
+              <td class="actions-cell">
+                <button
+                  class="btn btn-sm btn-success"
+                  *ngIf="!incident.resolved"
+                  (click)="markAsResolved(incident)"
+                  title="Marcar como resuelto"
+                >
+                  ✓ Resolver
+                </button>
+                <button
+                  class="btn btn-sm btn-warning"
+                  (click)="editIncident(incident)"
+                  title="Editar incidente"
+                >
+                  Editar
+                </button>
+                <button
+                  class="btn btn-sm btn-danger"
+                  (click)="deleteIncident(incident.id)"
+                  title="Eliminar incidente"
+                >
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="incidents.length === 0">
+              <td colspan="7" class="empty-msg">No hay incidentes registrados en el servidor.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ZONA 2: Formulario Lateral -->
+    <aside class="card form-section">
+      <div class="card-header">
+        <h2>{{ isEditing ? 'Editar Incidente #' + selectedIncident.id : 'Registrar Nuevo Incidente' }}</h2>
+      </div>
+
+      <form #incidentForm="ngForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="title">Título del Incidente *</label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            required
+            placeholder="Ej. Escaneo de puertos detectado"
+            [(ngModel)]="selectedIncident.title"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="severity">Severidad *</label>
+          <select id="severity" name="severity" required [(ngModel)]="selectedIncident.severity">
+            <option *ngFor="let sev of severities" [value]="sev">{{ sev }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sourceIp">IP Origen *</label>
+          <input
+            id="sourceIp"
+            name="sourceIp"
+            type="text"
+            required
+            placeholder="Ej. 192.168.1.100"
+            [(ngModel)]="selectedIncident.sourceIp"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="affectedAsset">Activo Afectado *</label>
+          <input
+            id="affectedAsset"
+            name="affectedAsset"
+            type="text"
+            required
+            placeholder="Ej. db-server-02"
+            [(ngModel)]="selectedIncident.affectedAsset"
+          />
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input
+            id="resolved"
+            name="resolved"
+            type="checkbox"
+            [(ngModel)]="selectedIncident.resolved"
+          />
+          <label for="resolved">Incidente Resuelto</label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="incidentForm.invalid">
+            {{ isEditing ? 'Guardar Cambios (PUT)' : 'Crear Incidente (POST)' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="resetForm()">
+            Cancelar / Limpiar
+          </button>
+        </div>
+      </form>
+    </aside>
+  </main>
+</div>
