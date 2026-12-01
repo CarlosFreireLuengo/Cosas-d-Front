@@ -1,0 +1,129 @@
+<section class="list-card">
+  <div class="list-header">
+    <h2>Listado de Trenes</h2>
+    <div class="toolbar">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar tren..."
+        [ngModel]="searchTerm"
+        (ngModelChange)="onSearchInput($event)"
+      />
+      <button type="button" class="btn btn-add" (click)="addTrain.emit()">
+        + Agregar Tren
+      </button>
+    </div>
+  </div>
+
+  @if (paginatedTrains.length > 0) {
+    <div class="table-wrapper">
+      <table class="trains-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Salida</th>
+            <th>Destino</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (train of paginatedTrains; track train.id) {
+            <tr [style.background-color]="isDeparted(train) ? '#fff8eb' : '#eef6ff'">
+              <td class="train-name">{{ train.name | titlecase }}</td>
+              <td>{{ train.departure | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ train.destination }}</td>
+              <td>
+                <span
+                  class="status-badge"
+                  [ngClass]="isDeparted(train) ? 'status-departed' : 'status-on-time'"
+                  [ngStyle]="{
+                    'background-color': isDeparted(train) ? '#d9822b' : '#2e7d32',
+                    color: '#ffffff'
+                  }"
+                >
+                  {{ train.departure | trainStatus | uppercase }}
+                </span>
+              </td>
+              <td class="actions-cell">
+                <button
+                  type="button"
+                  class="btn btn-edit"
+                  appShowOnHover
+                  (click)="editTrain.emit(train)"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-delete"
+                  appShowOnHover
+                  (click)="deleteTrain.emit(train.id)"
+                >
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>No se encontraron trenes que coincidan con el criterio de búsqueda.</p>
+    </div>
+  }
+
+  <div class="pagination-bar">
+    <span class="pagination-info">
+      Mostrando {{ startItemIndex }}-{{ endItemIndex }} de {{ totalItems }} trenes
+    </span>
+
+    <div class="pagination-controls">
+      <button
+        type="button"
+        class="page-btn"
+        [disabled]="currentPage === 1"
+        (click)="goToPage(1)"
+      >
+        &laquo;
+      </button>
+      <button
+        type="button"
+        class="page-btn"
+        [disabled]="currentPage === 1"
+        (click)="goToPage(currentPage - 1)"
+      >
+        &lsaquo;
+      </button>
+
+      @for (page of pages; track page) {
+        <button
+          type="button"
+          class="page-btn"
+          [class.active]="page === currentPage"
+          (click)="goToPage(page)"
+        >
+          {{ page }}
+        </button>
+      }
+
+      <button
+        type="button"
+        class="page-btn"
+        [disabled]="currentPage === totalPages"
+        (click)="goToPage(currentPage + 1)"
+      >
+        &rsaquo;
+      </button>
+      <button
+        type="button"
+        class="page-btn"
+        [disabled]="currentPage === totalPages"
+        (click)="goToPage(totalPages)"
+      >
+        &raquo;
+      </button>
+    </div>
+  </div>
+</section>

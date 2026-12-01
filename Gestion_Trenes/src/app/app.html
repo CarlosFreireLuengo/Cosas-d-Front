@@ -1,0 +1,27 @@
+<div class="app-shell">
+  <header>
+    <h1>Gestión de Trenes</h1>
+  </header>
+
+  <main class="main-layout">
+    <div class="list-column">
+      <app-train-list
+        [trains]="trains"
+        [searchTerm]="searchTerm"
+        [pageSize]="5"
+        (searchChange)="searchTerm = $event"
+        (addTrain)="onStartAdd()"
+        (editTrain)="onStartEdit($event)"
+        (deleteTrain)="onDeleteTrain($event)"
+      ></app-train-list>
+    </div>
+
+    <div class="form-column">
+      <app-train-form
+        [trainToEdit]="selectedTrain"
+        (saveTrain)="onSaveTrain($event)"
+        (cancelEdit)="onCancelForm()"
+      ></app-train-form>
+    </div>
+  </main>
+</div>

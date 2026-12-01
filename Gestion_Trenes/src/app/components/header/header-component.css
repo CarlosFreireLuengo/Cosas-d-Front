@@ -1,0 +1,14 @@
+.app-header {
+  background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}

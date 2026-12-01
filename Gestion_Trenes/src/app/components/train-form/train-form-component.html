@@ -1,0 +1,49 @@
+<aside class="form-card">
+  <h3>{{ trainToEdit ? 'Editar Tren' : 'Agregar / Editar Tren' }}</h3>
+
+  <form (ngSubmit)="onSubmit()" #trainForm="ngForm" class="train-form">
+    <div class="form-group">
+      <label for="trainName">Nombre:</label>
+      <input
+        id="trainName"
+        name="name"
+        type="text"
+        placeholder="Nuevo Tren"
+        required
+        [(ngModel)]="formData.name"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="trainDeparture">Salida:</label>
+      <input
+        id="trainDeparture"
+        name="departureInput"
+        type="datetime-local"
+        required
+        [(ngModel)]="formData.departureInput"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="trainDestination">Destino:</label>
+      <input
+        id="trainDestination"
+        name="destination"
+        type="text"
+        placeholder="Ciudad"
+        required
+        [(ngModel)]="formData.destination"
+      />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-save" [disabled]="trainForm.invalid">
+        &#10003; Guardar
+      </button>
+      <button type="button" class="btn btn-cancel" (click)="onCancel()">
+        &#10005; Cancelar
+      </button>
+    </div>
+  </form>
+</aside>
